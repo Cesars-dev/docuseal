@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Client Full Name",
+    "type": "text",
+    "role": "Client",
+    "required": true,
+    "areas": [
+      {
+        "x": 0.0952,
+        "y": 0.5168,
+        "w": 0.3571,
+        "h": 0.0253,
+        "page": 3
+      }
+    ]
+  },
+  {
+    "name": "Client Signature",
+    "type": "signature",
+    "role": "Client",
+    "required": true,
+    "preferences": {
+      "format": "drawn_or_typed"
+    },
+    "areas": [
+      {
+        "x": 0.0952,
+        "y": 0.5623,
+        "w": 0.3571,
+        "h": 0.0505,
+        "page": 3
+      }
+    ]
+  },
+  {
+    "name": "Client Date",
+    "type": "date",
+    "role": "Client",
+    "required": true,
+    "areas": [
+      {
+        "x": 0.0952,
+        "y": 0.633,
+        "w": 0.2143,
+        "h": 0.0253,
+        "page": 3
+      }
+    ]
+  }
+]
