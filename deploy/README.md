@@ -119,6 +119,27 @@ API-created submissions can also pass `completed_redirect_url` per submission (a
 - Backups: `deploy/pg_data` + `deploy/data` are the state; no scheduled backup yet.
 - Domain moved from `legal.agreements.diallux-ai.com` to `agreements.diallux-ai.com` on 2026-12-10; the old host permanently redirects so previously sent links keep working.
 
+## Custom image & customer copy (2026-12-10)
+
+The app runs a locally built image `docuseal-custom:2026-12-10` (compose `build:` context = repo
+root) so the customer-facing copy is Diallux-owned: landing page, sign-in reassurance, footers,
+emails, meta, PWA. The previous official image is kept as `docuseal-official:rollback-2026-12-10`.
+
+Rebuild after copy/view changes:
+
+```bash
+cd /home/julio/projects/docuseal
+sudo docker build --progress=plain -t docuseal-custom:2026-12-10 .
+sudo docker compose -f deploy/docker-compose.yml up -d
+```
+
+Rollback: set the `app` service `image` back to `docuseal-official:rollback-2026-12-10`
+(or `docuseal/docuseal:latest`), then `up -d`. Do not `docker compose pull` the app service
+while on the custom image. `.dockerignore` excludes `deploy`, `tests`, `plans`, `AGENTS.md`, so
+`deploy/.env` and `deploy/pg_data` never enter the build context. Copy checks:
+`tests/10_copy_verify.py` (landing/sign-in/mobile screenshots + signing/completed footer +
+email footer).
+
 ## Session log
 
 ### 2026-12-10 — install + domain + signing tests + Pioneer SOW
@@ -126,3 +147,9 @@ API-created submissions can also pass `completed_redirect_url` per submission (a
 - Proved SMTP delivery, embedded Sidekiq email jobs, Playwright signing (drawn + uploaded signatures), signed PDF generation, vision audit, and completion redirect.
 - Moved the host from `legal.agreements` to `agreements`; old host 301-redirects.
 - Built the Pioneer Canada DBR SOW template (client detail placeholders, sign-to-bind, CAD $997 payment box); v2 supersedes v1 and the old template/submission are archived.
+
+### 2026-12-10 — private-platform copy + custom image
+- Replaced customer-facing copy with Diallux AI private-platform messaging: landing hero + four cards, sign-in reassurance, footer "Secured by DocuSeal", email footer "Sent securely via DocuSeal — a Diallux AI platform.", meta title/description, PWA description.
+- Removed customer-facing open-source/GitHub/cloud-signup advertising from views and the compiled signing bundle (`completed.vue`, i18n keys).
+- Built and deployed `docuseal-custom:2026-12-10`; rollback image `docuseal-official:rollback-2026-12-10`.
+- Verified with `tests/10_copy_verify.py` + curl: zero "open source"/GitHub on landing and sign-in; footer present once on signing/completed; email footer live; templates/submissions intact.

@@ -29,3 +29,8 @@
 /docuseal
 .DS_Store
 .env
+
+deploy
+tests
+plans
+AGENTS.md

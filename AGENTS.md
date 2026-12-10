@@ -13,7 +13,7 @@ Playwright test/automation scripts live in `tests/`.
 
 - URL: https://agreements.diallux-ai.com (old `legal.agreements.diallux-ai.com` 301-redirects)
 - Host: Contabo `77.216.163.36`, app bound to `127.0.0.1:3010`, Caddy vhost
-- Stack: `deploy/docker-compose.yml` (docuseal/docuseal + postgres:18)
+- Stack: `deploy/docker-compose.yml` (custom image `docuseal-custom:2026-12-10` built from this repo + postgres:18; rollback image `docuseal-official:rollback-2026-12-10`)
 - State: `deploy/pg_data` (DB), `deploy/data` (documents)
 - Admin: `admin@diallux-ai.com`; credentials/API token/SMTP key in `deploy/.env` (mode 600, gitignored)
 
@@ -35,6 +35,12 @@ App warm-up after restart is ~60-90s; 502 during boot is normal.
 - Scope of Work — Database Reactivation Campaign (Canada) template 4 / submission 5: pending buyer signature.
 - Pioneer SOW v1 template 3 / submission 4: archived.
 - Regenerate the Pioneer SOW: `tests/08_make_pioneer_sow.py` then `tests/09_pioneer_form.py` (prints a new signing link).
+
+## Customer-facing copy
+
+All customer-facing copy (landing, sign-in, footers, emails, meta, PWA) is Diallux-owned and ships
+inside `docuseal-custom:2026-12-10`. Edit the views/JS in this repo, rebuild the image, then
+`up -d`; do not edit the running container. Verification: `tests/10_copy_verify.py`.
 
 ## Gotchas
 

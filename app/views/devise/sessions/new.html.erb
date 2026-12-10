@@ -2,6 +2,7 @@
 <div class="max-w-lg mx-auto px-2">
   <%= render 'devise/shared/select_server' if Docuseal.multitenant? %>
   <h1 class="text-4xl font-bold text-center mt-8"><%= t('sign_in') %></h1>
+  <p class="text-center text-gray-600 mt-2 mb-8">Secure access to Diallux AI's private signing platform.</p>
   <%= form_for(resource, as: resource_name, html: { class: 'space-y-6' }, data: { turbo: params[:redir].blank? }, url: session_path(resource_name)) do |f| %>
     <%= render 'hidden_fields' %>
     <div class="space-y-2" dir="auto">
@@ -21,4 +22,5 @@
   <%= render 'omniauthable' %>
   <%= render 'extra_links' %>
   <%= render 'devise/shared/links' %>
+  <p class="text-center text-sm text-gray-500 mt-8">Legally binding signatures · Full audit trail · Canada · US · UK · Australia</p>
 </div>
