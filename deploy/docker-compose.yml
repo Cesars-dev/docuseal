@@ -1,0 +1,41 @@
+name: docuseal
+
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: docuseal
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: docuseal
+    volumes:
+      - ./pg_data:/var/lib/postgresql/18/docker
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docuseal -d docuseal"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app:
+    image: docuseal/docuseal:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3010:3000"
+    environment:
+      DATABASE_URL: postgresql://docuseal:${POSTGRES_PASSWORD}@postgres:5432/docuseal
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE}
+      APP_URL: https://${HOST}
+      FORCE_SSL: ${HOST}
+      SMTP_ADDRESS: smtp.resend.com
+      SMTP_PORT: "587"
+      SMTP_DOMAIN: diallux-ai.com
+      SMTP_USERNAME: resend
+      SMTP_PASSWORD: ${RESEND_API_KEY}
+      SMTP_AUTHENTICATION: plain
+      SMTP_ENABLE_STARTTLS: "true"
+      SMTP_FROM: ${SMTP_FROM}
+    volumes:
+      - ./data:/data/docuseal

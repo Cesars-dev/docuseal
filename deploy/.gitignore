@@ -1,0 +1,4 @@
+.env
+data/
+pg_data/
+candidate-Caddyfile
