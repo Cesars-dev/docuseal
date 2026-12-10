@@ -6,13 +6,13 @@ Self-hosted DocuSeal (open-source document signing) for Diallux AI.
 
 | Item | Value |
 |---|---|
-| URL | https://legal.agreements.diallux-ai.com |
+| URL | https://agreements.diallux-ai.com |
 | Host | Contabo `vmi3804508` / `77.216.163.36` |
 | Container port | `127.0.0.1:3010` -> app `:3000` |
 | Stack | `deploy/docker-compose.yml` (app + postgres:18) |
 | Data | `deploy/pg_data` (Postgres), `deploy/data` (uploads/signed docs) |
-| DNS | Porkbun A record `legal.agreements` -> `77.216.163.36` (record id 610064835) |
-| TLS | Caddy auto-HTTPS; route committed in `/etc/caddy` git (`f76b4ac`) |
+| DNS | Porkbun A `agreements` -> `77.216.163.36` (id 610081694); old `legal.agreements` (id 610064835) kept as 301 redirect |
+| TLS | Caddy auto-HTTPS; routes committed in `/etc/caddy` git (`0b95d65`) |
 | Fork | https://github.com/Cesars-dev/docuseal (clone is `--depth 1`) |
 
 ## Credentials (never commit)
@@ -55,6 +55,7 @@ python3 tests/03_create_submissions.py # create submissions through the API
 python3 tests/04_sign_documents.py     # provider uploads a signature, SOW client draws one
 python3 tests/05_resume_sow.py         # resume/complete a partially filled SOW
 python3 tests/06_vision_check.py       # OpenAI vision audit of the rendered signed pages
+python3 tests/07_domain_check.py       # post-move check: login, email link host, sign, redirect
 ```
 
 Evidence: `tests/artifacts/` (screenshots, `signed/*.pdf`, rendered page PNGs, `vision_report.json`).
@@ -83,3 +84,4 @@ This stores it in `deploy/.env` and sets `preferences.completed_redirect_url` on
 - App runs non-multitenant with embedded Redis + Sidekiq inside Puma (as shipped).
 - After `restart`/boot the app needs ~60-90s before it answers (Rails + embedded Redis/Sidekiq); 502 during that window is expected.
 - Backups: `deploy/pg_data` + `deploy/data` are the state; no scheduled backup yet.
+- Domain moved from `legal.agreements.diallux-ai.com` to `agreements.diallux-ai.com` on 2026-12-10; the old host permanently redirects so previously sent links keep working.

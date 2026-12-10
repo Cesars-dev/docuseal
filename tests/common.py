@@ -1,7 +1,7 @@
 import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENV_PATH = os.path.join(ROOT, "deploy", ".env")
-BASE = "https://legal.agreements.diallux-ai.com"
+
 
 def env():
     d = {}
@@ -11,6 +11,8 @@ def env():
             k, v = line.split("=", 1)
             d[k.strip()] = v.strip()
     return d
+
+BASE = "https://" + env()["HOST"]
 
 def artifacts(*p):
     path = os.path.join(ROOT, "tests", "artifacts", *p)
