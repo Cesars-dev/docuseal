@@ -1,3 +1,4 @@
 artifacts/
 state.json
 __pycache__/
+fixtures/*_preview.png

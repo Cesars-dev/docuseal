@@ -1,0 +1,150 @@
+{
+  "msa": [
+    {
+      "name": "Client Full Name",
+      "type": "text",
+      "role": "Client",
+      "required": true,
+      "areas": [
+        {
+          "x": 0.0952,
+          "y": 0.798,
+          "w": 0.3333,
+          "h": 0.0269,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "name": "Client Signature",
+      "type": "signature",
+      "role": "Client",
+      "required": true,
+      "preferences": {
+        "format": "drawn"
+      },
+      "areas": [
+        {
+          "x": 0.0952,
+          "y": 0.835,
+          "w": 0.3333,
+          "h": 0.0539,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "name": "Client Date",
+      "type": "date",
+      "role": "Client",
+      "required": true,
+      "areas": [
+        {
+          "x": 0.0952,
+          "y": 0.899,
+          "w": 0.2143,
+          "h": 0.0269,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "name": "Provider Full Name",
+      "type": "text",
+      "role": "Provider",
+      "required": true,
+      "areas": [
+        {
+          "x": 0.5476,
+          "y": 0.798,
+          "w": 0.3333,
+          "h": 0.0269,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "name": "Provider Signature",
+      "type": "signature",
+      "role": "Provider",
+      "required": true,
+      "preferences": {
+        "format": "upload"
+      },
+      "areas": [
+        {
+          "x": 0.5476,
+          "y": 0.835,
+          "w": 0.3333,
+          "h": 0.0539,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "name": "Provider Date",
+      "type": "date",
+      "role": "Provider",
+      "required": true,
+      "areas": [
+        {
+          "x": 0.5476,
+          "y": 0.899,
+          "w": 0.2143,
+          "h": 0.0269,
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "sow": [
+    {
+      "name": "Client Full Name",
+      "type": "text",
+      "role": "Client",
+      "required": true,
+      "areas": [
+        {
+          "x": 0.0952,
+          "y": 0.798,
+          "w": 0.3333,
+          "h": 0.0269,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "name": "Client Signature",
+      "type": "signature",
+      "role": "Client",
+      "required": true,
+      "preferences": {
+        "format": "drawn"
+      },
+      "areas": [
+        {
+          "x": 0.0952,
+          "y": 0.835,
+          "w": 0.3333,
+          "h": 0.0539,
+          "page": 1
+        }
+      ]
+    },
+    {
+      "name": "Client Date",
+      "type": "date",
+      "role": "Client",
+      "required": true,
+      "areas": [
+        {
+          "x": 0.0952,
+          "y": 0.899,
+          "w": 0.2143,
+          "h": 0.0269,
+          "page": 1
+        }
+      ]
+    }
+  ]
+}
