@@ -81,4 +81,5 @@ This stores it in `deploy/.env` and sets `preferences.completed_redirect_url` on
 
 - The OSS build has no `POST /api/templates/pdf` route; `tests/02_create_templates.py` uploads the PDF through the authenticated UI and places fields via the same PATCH the template builder uses.
 - App runs non-multitenant with embedded Redis + Sidekiq inside Puma (as shipped).
+- After `restart`/boot the app needs ~60-90s before it answers (Rails + embedded Redis/Sidekiq); 502 during that window is expected.
 - Backups: `deploy/pg_data` + `deploy/data` are the state; no scheduled backup yet.
