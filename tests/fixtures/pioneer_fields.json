@@ -1,14 +1,79 @@
 [
   {
-    "name": "Client Full Name",
+    "name": "Client Legal Business Name",
     "type": "text",
     "role": "Client",
     "required": true,
+    "preferences": {},
+    "areas": [
+      {
+        "x": 0.1131,
+        "y": 0.3091,
+        "w": 0.3678,
+        "h": 0.0222,
+        "page": 1
+      }
+    ]
+  },
+  {
+    "name": "Client Business Address",
+    "type": "text",
+    "role": "Client",
+    "required": true,
+    "preferences": {},
+    "areas": [
+      {
+        "x": 0.1131,
+        "y": 0.3506,
+        "w": 0.3678,
+        "h": 0.0222,
+        "page": 1
+      }
+    ]
+  },
+  {
+    "name": "Client Contact Name",
+    "type": "text",
+    "role": "Client",
+    "required": true,
+    "preferences": {},
+    "areas": [
+      {
+        "x": 0.5191,
+        "y": 0.3091,
+        "w": 0.3678,
+        "h": 0.0222,
+        "page": 1
+      }
+    ]
+  },
+  {
+    "name": "Client Contact Email",
+    "type": "text",
+    "role": "Client",
+    "required": true,
+    "preferences": {},
+    "areas": [
+      {
+        "x": 0.5191,
+        "y": 0.3506,
+        "w": 0.3678,
+        "h": 0.0222,
+        "page": 1
+      }
+    ]
+  },
+  {
+    "name": "Client Signatory Name",
+    "type": "text",
+    "role": "Client",
+    "required": true,
+    "preferences": {},
     "areas": [
       {
         "x": 0.0952,
-        "y": 0.5168,
-        "w": 0.3571,
+        "y": 0.5488,
+        "w": 0.3691,
         "h": 0.0253,
         "page": 3
       }
@@ -25,8 +90,8 @@
     "areas": [
       {
         "x": 0.0952,
-        "y": 0.5623,
-        "w": 0.3571,
+        "y": 0.5967,
+        "w": 0.3691,
         "h": 0.0505,
         "page": 3
       }
@@ -37,10 +102,11 @@
     "type": "date",
     "role": "Client",
     "required": true,
+    "preferences": {},
     "areas": [
       {
         "x": 0.0952,
-        "y": 0.633,
+        "y": 0.67,
         "w": 0.2143,
         "h": 0.0253,
         "page": 3

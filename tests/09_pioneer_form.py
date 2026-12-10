@@ -5,7 +5,7 @@ from common import env, BASE
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIX = os.path.join(ROOT, "tests", "fixtures")
 e = env(); TOKEN = e["DOCUSEAL_API_KEY"]
-NAME = "Scope of Work — Database Reactivation Campaign (Pioneer Canada)"
+NAME = "Scope of Work — Database Reactivation Campaign (Canada)"
 REDIRECT = "https://diallux-ai.com/"
 
 def api(method, path, payload=None):
@@ -59,7 +59,7 @@ with sync_playwright() as p:
         "name": NAME, "schema": tpl["schema"], "submitters": [submitter], "fields": fields}}})
     assert status == 200, status
     check = api("GET", f"/api/templates/{tid}")
-    assert len(check["fields"]) == 3
+    assert len(check["fields"]) == len(fields_cfg)
     print("template", tid, "fields", [f["name"] for f in check["fields"]])
     b.close()
 
